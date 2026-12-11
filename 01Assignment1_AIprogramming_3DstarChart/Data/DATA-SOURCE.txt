@@ -1,0 +1,3 @@
+Star data source
+
+The project uses bigstarchart.csv, supplied with the course materials. The file contains 2,000 star records (plus the header row) and is used without combining it with another catalogue.
