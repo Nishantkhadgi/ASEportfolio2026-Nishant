@@ -803,7 +803,7 @@ public partial class MainWindow : Window
 
 ### Feature idea — Star Comparison
 
-**Prompt summary (reconstructed, not verbatim):**  
+**Prompt summary:**  
 I wanted a small feature for my 3D star chart that I could implement quickly and explain clearly in a viva. I asked for a suitable idea and what it would do.
 
 **AI response summary:**  
