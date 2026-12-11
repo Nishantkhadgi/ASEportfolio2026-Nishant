@@ -2,9 +2,9 @@
 ## Semester 1 2026
 
 Fill in your details and get them correct, delete this line when done. Correctly filling in ReadMe.md is generously part of the marking scheme!
-# Name: [Your Name]
-# Group: [Your Group (look on your timetable)]
-# Course: [Your Course]
+# Name: [Nishant Khadgi]
+# Group: [ASE Group (L6)]
+# Course: [Advance Software Engineering]
 
 ### [YouTube Demo Link for Assignment1](https://insertYourLinkHere)
 
@@ -28,6 +28,33 @@ These links are likely to be updated as more information is added, so check requ
 See the assignment spec for details. You are expected to implement a 3D star chart using AI programming techniques. The star chart should allow users to visualise stars in a three-dimensional space, with features such as zooming, rotating and filtering based on star properties.
 
 You must explain your code in your demo or you will be asked to do it again/a live demo.
+
+### AI choice and Environment Setup (Assignment 1)
+
+I used **ChatGPT in a web browser** for coding help, explanations, troubleshooting, and project guidance. The model label shown in ChatGPT was: GPT -6 Luna High.
+
+I completed the local LLM setup in class, but I used ChatGPT for this project. The application does not connect to a local LLM.
+
+I used Visual Studio with the .NET 8 SDK to build and run the WPF application.
+
+### Running the project
+
+Open `01Assignment1_AIprogramming_3DstarChart/StarChart/StarChartDemo.sln` in Visual Studio, wait for the project to load, then run it.
+
+### Main code files
+
+- `Models/Star.cs` — stores information about one star.
+- `Models/NearbyStarEntry.cs` — stores information shown in the nearby-star list.
+- `Services/StarCollection.cs` — loads the CSV and creates catalogue names.
+- `Controls/StarfieldRenderer.cs` — draws the stars and chart.
+- `MainWindow.xaml` and `MainWindow.xaml.cs` — define the screen and handle the app’s controls and interactions.
+
+The star data is in `01Assignment1_AIprogramming_3DstarChart/Data/bigstarchart.csv`. Its source note is in `DATA-SOURCE.txt`.
+
+### AI records
+
+`AI_programming_log.md` records coding prompts and replies.  
+`AI_domainExpert_log.md` records questions and replies about astronomy and star data.
 
 Edit the YouTube Link above, the part in the square brackets is the text you see and doesn't need to change. Put the url of your demo inside the round brackets and check it clicks through to your demo.
 
