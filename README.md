@@ -51,6 +51,10 @@ Open `01Assignment1_AIprogramming_3DstarChart/StarChart/StarChartDemo.sln` in Vi
 
 The star data is in `01Assignment1_AIprogramming_3DstarChart/Data/bigstarchart.csv`. Its source note is in `DATA-SOURCE.txt`.
 
+### Star Comparison (Feature 4)
+Select a star and set it as A, then select another star and set it as B. The app compares their distance from Sol and apparent magnitude, and reports which is closer and which appears brighter. Use **Clear comparison** to reset it.
+
+
 ### AI records
 
 `AI_programming_log.md` records coding prompts and replies.  
