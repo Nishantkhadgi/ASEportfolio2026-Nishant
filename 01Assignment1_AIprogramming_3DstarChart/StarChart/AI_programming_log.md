@@ -801,3 +801,13 @@ public partial class MainWindow : Window
 - **Counts are recalculated.** `ProperlyNamedCount` and `CatalogueNamedCount` run a LINQ count every time they are read. This is cheap at 2,000 stars.
 - **Good points.** The click-versus-drag check (3 px threshold) works sensibly and errors from loading are shown in a message box instead of crashing.
 
+### Feature idea — Star Comparison
+
+**Prompt summary (reconstructed, not verbatim):**  
+I wanted a small feature for my 3D star chart that I could implement quickly and explain clearly in a viva. I asked for a suitable idea and what it would do.
+
+**AI response summary:**  
+AI suggested a Star Comparison feature. It allows the user to choose two stars and compare their distance from Sol and apparent magnitude, and shows which is closer and which appears brighter.
+
+**How I used it:**  
+I used the suggested idea and AI’s code guidance to add controls for selecting stars A and B, displaying their comparison, and clearing it. I ran the app and checked the comparison display.
