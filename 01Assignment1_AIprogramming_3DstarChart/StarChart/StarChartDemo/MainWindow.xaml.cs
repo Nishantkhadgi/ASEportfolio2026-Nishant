@@ -25,6 +25,8 @@ public partial class MainWindow : Window
     private bool _panning;
     private bool _movedSinceDown;
     private Star? _selectedStar;
+    private Star? _comparisonStarA;
+    private Star? _comparisonStarB;
     private double _maxStarRadius = 1;
     private double _distanceLogDenominator = 1;
     private Star? _currentStar;
@@ -190,6 +192,73 @@ public partial class MainWindow : Window
         NearbyStarsList.ItemsSource = entries;
         NearbyStarsList.SelectedItem = null;
         _updatingNearbyList = false;
+    }
+
+    private void SaveComparisonA_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selectedStar is null)
+        {
+            ComparisonSummaryText.Text = "Click a star on the chart first, then choose Set as A.";
+            return;
+        }
+
+        _comparisonStarA = _selectedStar;
+        UpdateComparisonSummary();
+    }
+
+    private void SaveComparisonB_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selectedStar is null)
+        {
+            ComparisonSummaryText.Text = "Click a star on the chart first, then choose Set as B.";
+            return;
+        }
+
+        _comparisonStarB = _selectedStar;
+        UpdateComparisonSummary();
+    }
+
+    private void ClearComparison_Click(object sender, RoutedEventArgs e)
+    {
+        _comparisonStarA = null;
+        _comparisonStarB = null;
+        UpdateComparisonSummary();
+    }
+
+    private void UpdateComparisonSummary()
+    {
+        if (_comparisonStarA is null || _comparisonStarB is null)
+        {
+            var nameA = _comparisonStarA?.DisplayName ?? "not set";
+            var nameB = _comparisonStarB?.DisplayName ?? "not set";
+
+            ComparisonSummaryText.Text =
+                $"A: {nameA}\nB: {nameB}\nSelect stars and use Set as A or Set as B.";
+            return;
+        }
+
+        var starA = _comparisonStarA;
+        var starB = _comparisonStarB;
+
+        var distanceDifference = Math.Abs(starA.DistanceLightYears - starB.DistanceLightYears);
+        var closerMessage = distanceDifference < 0.01
+            ? "The stars are about the same distance away."
+            : starA.DistanceLightYears < starB.DistanceLightYears
+                ? $"{starA.DisplayName} is closer by {distanceDifference:N2} light years."
+                : $"{starB.DisplayName} is closer by {distanceDifference:N2} light years.";
+
+        var brightnessMessage = Math.Abs(starA.ApparentMagnitude - starB.ApparentMagnitude) < 0.01
+            ? "They have about the same apparent brightness."
+            : starA.ApparentMagnitude < starB.ApparentMagnitude
+                ? $"{starA.DisplayName} appears brighter."
+                : $"{starB.DisplayName} appears brighter.";
+
+        ComparisonSummaryText.Text =
+            $"A: {starA.DisplayName} ({starA.SpectralClass})\n" +
+            $"Distance: {starA.DistanceLightYears:N2} ly | Magnitude: {starA.ApparentMagnitude:N2}\n\n" +
+            $"B: {starB.DisplayName} ({starB.SpectralClass})\n" +
+            $"Distance: {starB.DistanceLightYears:N2} ly | Magnitude: {starB.ApparentMagnitude:N2}\n\n" +
+            $"{closerMessage}\n{brightnessMessage}";
     }
 
     private void NearbyStarsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
