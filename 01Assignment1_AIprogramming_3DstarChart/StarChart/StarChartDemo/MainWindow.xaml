@@ -65,6 +65,20 @@
                                        TextWrapping="Wrap" FontSize="14" FontWeight="SemiBold" />
                             <TextBlock x:Name="SelectedInfo" Margin="0,4,0,0" Foreground="#AFC0E4"
                                        TextWrapping="Wrap" FontSize="11" />
+
+                            <TextBlock Text="STAR COMPARISON" Margin="0,12,0,0"
+                                       FontWeight="Bold" Foreground="#DCE6FF" />
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <Button Content="Set as A" Click="SaveComparisonA_Click" Padding="9,5" />
+                                <Button Content="Set as B" Click="SaveComparisonB_Click" Padding="9,5" Margin="7,0,0,0" />
+                            </StackPanel>
+                            <TextBlock x:Name="ComparisonSummaryText"
+                                       Text="Select a star, then save it as A or B."
+                                       Margin="0,6,0,0" TextWrapping="Wrap"
+                                       FontSize="11" Foreground="#AFC0E4" />
+                            <Button Content="Clear comparison" Click="ClearComparison_Click"
+                                    HorizontalAlignment="Left" Padding="9,5" Margin="0,6,0,0" />
+
                             <TextBlock Text="NEARBY STARS" Margin="0,12,0,4" FontWeight="Bold" Foreground="#DCE6FF" />
                             <ListBox x:Name="NearbyStarsList" Height="160" SelectionChanged="NearbyStarsList_SelectionChanged"
                                      Background="#101729" Foreground="#F4F6FF" BorderBrush="#28334C"
